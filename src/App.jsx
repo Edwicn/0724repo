@@ -3,12 +3,33 @@ import './App.css'
 import CategoryNav from './components/CategoryNav'
 
 const categories = [
-  { id: 'all', name: 'All', label: '全部' },
-  { id: 'food', name: 'Food', label: '食品生鲜' },
-  { id: 'daily', name: 'Daily', label: '日用百货' },
-  { id: 'digital', name: 'Digital', label: '手机数码' },
-  { id: 'home', name: 'Home', label: '家居家装' },
-  { id: 'beauty', name: 'Beauty', label: '美妆个护' },
+  { id: 'all', label: '全部' },
+  { id: 'food', label: '食品生鲜' },
+  { id: 'daily', label: '日用百货' },
+  { id: 'digital', label: '手机数码' },
+  { id: 'home', label: '家居家装' },
+  { id: 'beauty', label: '美妆个护' },
+]
+
+const featuredActivities = [
+  {
+    id: 'daily',
+    title: '限时秒杀',
+    subtitle: '一元秒',
+    className: 'activity-card hero',
+  },
+  {
+    id: 'digital',
+    title: '9.9 特卖',
+    subtitle: '尖货低价',
+    className: 'activity-card deal',
+  },
+  {
+    id: 'food',
+    title: '食品超市',
+    subtitle: '超值囤货',
+    className: 'activity-card market',
+  },
 ]
 
 const products = [
@@ -39,6 +60,7 @@ function App() {
     <main className="storefront">
       <CategoryNav
         categories={categories}
+        featuredActivities={featuredActivities}
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
       />
