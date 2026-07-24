@@ -1,3 +1,5 @@
+import wechatQr from '../assets/wechat-qr.jpg'
+
 const qrItems = [
   '扫描二维码微信关注',
   '扫描二维码下载App',
@@ -41,8 +43,8 @@ const badges = [
 
 function QrPlaceholder() {
   return (
-    <div className="qr-placeholder" aria-hidden="true">
-      <span></span>
+    <div className="qr-placeholder">
+      <img src={wechatQr} alt="" />
     </div>
   )
 }
