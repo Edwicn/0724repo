@@ -35,7 +35,7 @@ Include:
 - Search input
 - Search button
 - Top links such as `首页`, `限时秒杀`, `百亿补贴`, `我的订单`
-- Small cart shortcut label, for example `购物车`
+- Utility links such as `帮助中心`, `举报平台`, or `查快递`
 
 ## Behavior
 
@@ -84,4 +84,3 @@ export default HeaderSearch;
 - Search input updates when typing.
 - Parent component receives the typed search term.
 - Header looks aligned and does not overlap other sections.
-

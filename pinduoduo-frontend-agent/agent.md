@@ -17,7 +17,7 @@ The app should feel like a simplified Pinduoduo shopping homepage:
 - Discount and group-buying atmosphere
 - Product recommendation grid
 - Category browsing
-- Simple cart or selected-items preview
+- Official-style footer with QR codes, service links, contact details, and legal records
 - Mobile-friendly layout if time allows
 
 ## Recommended Tech Stack
@@ -46,7 +46,7 @@ src/
     CategoryNav.jsx
     PromoHero.jsx
     ProductGrid.jsx
-    CartPanel.jsx
+    FooterInfo.jsx
   data/
     categories.js
     products.js
@@ -67,10 +67,10 @@ src/
    - Owner handles homepage campaign banner, discount cards, and group-buying highlights.
 
 4. ProductGrid
-   - Owner handles product cards, product data rendering, price display, and add-to-cart button.
+   - Owner handles product cards, product data rendering, price display, and product action button.
 
-5. CartPanel
-   - Owner handles selected products, quantity display, remove button, and total price summary.
+5. FooterInfo
+   - Owner handles QR code blocks, footer links, contact information, legal records, and trust badges.
 
 ## Shared Data Contract
 
@@ -106,7 +106,6 @@ Use the same category object shape:
 
 - `searchTerm`
 - `activeCategory`
-- `cartItems`
 
 Pass state and callbacks into components:
 
@@ -114,8 +113,8 @@ Pass state and callbacks into components:
 <HeaderSearch searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 <CategoryNav activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
 <PromoHero />
-<ProductGrid products={filteredProducts} onAddToCart={handleAddToCart} />
-<CartPanel items={cartItems} onRemove={handleRemove} onQuantityChange={handleQuantityChange} />
+<ProductGrid products={filteredProducts} />
+<FooterInfo />
 ```
 
 ## Visual Guidelines
@@ -132,8 +131,8 @@ Pass state and callbacks into components:
 - Search input filters visible products by title.
 - Category click filters visible products by category.
 - Product card renders image, title, price, original price, sold count, shop, and tag.
-- Add-to-cart button adds product to cart.
-- Cart panel shows selected products and total price.
+- Product action button can be visual only, such as `View Deal` or `Start Group Buy`.
+- Footer shows QR code blocks, customer service information, links, copyright, and record/license text.
 
 ## Stretch Features
 
@@ -141,8 +140,8 @@ Pass state and callbacks into components:
 - Group-buying countdown.
 - Responsive mobile layout.
 - Banner carousel.
-- Toast message after adding to cart.
-- Empty cart state.
+- Footer trust badge row.
+- Floating app-download QR code.
 
 ## Integration Rules
 
@@ -158,7 +157,5 @@ Pass state and callbacks into components:
 - No console errors.
 - All five components are visible on the homepage.
 - Search and category filtering work.
-- Add to cart works.
-- Cart total updates correctly.
+- Footer information is visible and organized.
 - Layout does not break on common laptop screen sizes.
-

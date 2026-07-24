@@ -30,7 +30,7 @@ src/components/ProductCard.jsx
 ```js
 {
   products: array,
-  onAddToCart: function
+  onProductAction: function
 }
 ```
 
@@ -39,7 +39,7 @@ src/components/ProductCard.jsx
 ```js
 {
   product: object,
-  onAddToCart: function
+  onProductAction: function
 }
 ```
 
@@ -70,18 +70,18 @@ Each product card should show:
 - Sold count
 - Shop name
 - Promotion tag
-- Add-to-cart button
+- Product action button, for example `去拼单` or `查看优惠`
 
 ## Behavior
 
 - Render products passed from `App.jsx`.
 - If `products.length === 0`, show an empty state such as `没有找到相关商品`.
-- Clicking `加入购物车` calls `onAddToCart(product)`.
+- Clicking the product action button calls `onProductAction(product)` if the parent provides a handler.
 
 ## Example JSX Shape
 
 ```jsx
-function ProductGrid({ products, onAddToCart }) {
+function ProductGrid({ products, onProductAction }) {
   if (products.length === 0) {
     return <section className="product-grid empty">没有找到相关商品</section>;
   }
@@ -92,7 +92,7 @@ function ProductGrid({ products, onAddToCart }) {
         <ProductCard
           key={product.id}
           product={product}
-          onAddToCart={onAddToCart}
+          onProductAction={onProductAction}
         />
       ))}
     </section>
@@ -103,7 +103,7 @@ export default ProductGrid;
 ```
 
 ```jsx
-function ProductCard({ product, onAddToCart }) {
+function ProductCard({ product, onProductAction }) {
   return (
     <article className="product-card">
       <img src={product.image} alt={product.title} />
@@ -116,7 +116,7 @@ function ProductCard({ product, onAddToCart }) {
           <span>¥{product.originalPrice}</span>
         </div>
         <p className="sold">已拼 {product.sold} 件</p>
-        <button onClick={() => onAddToCart(product)}>加入购物车</button>
+        <button onClick={() => onProductAction?.(product)}>去拼单</button>
       </div>
     </article>
   );
@@ -137,6 +137,5 @@ export default ProductCard;
 
 - Products render from props.
 - Empty state works.
-- Add-to-cart button calls the parent handler.
+- Product action button calls the parent handler when provided.
 - Product cards stay aligned even when titles have different lengths.
-
