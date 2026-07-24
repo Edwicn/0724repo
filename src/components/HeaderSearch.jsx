@@ -1,32 +1,39 @@
-function HeaderSearch({ searchTerm, onSearchChange }) {
+const topLinks = [
+  '首页',
+  '并夕夕商家入驻',
+  '热点资讯',
+  '社会招聘',
+  '校园招聘',
+  '招采平台',
+  '帮助中心',
+  '举报平台',
+  '分享赚钱',
+  '查快递'
+]
+
+function HeaderSearch() {
   return (
-    <header className="header-search" aria-label="商城头部">
-      <div className="header-top-row">
-        <div className="brand" aria-label="商城品牌">
-          拼多多模拟商城
-        </div>
-        <div className="cart-shortcut" role="button" tabIndex={0}>
-          购物车
-        </div>
-      </div>
+    <header className="help-header" aria-label="并夕夕首页头部">
+      <div className="header-inner">
+        <a className="logo-wrap" href="#" aria-label="并夕夕品牌">
+          <div className="logo-mark" aria-hidden="true">
+            并
+          </div>
+          <div className="logo-text">
+            <span className="logo-title">并夕夕</span>
+            <span className="logo-slogan">拼着买，才便宜</span>
+          </div>
+        </a>
 
-      <div className="search-box">
-        <input
-          type="search"
-          value={searchTerm}
-          onChange={(event) => onSearchChange(event.target.value)}
-          placeholder="搜索水果、手机、家居好物"
-          aria-label="搜索商品"
-        />
-        <button type="button">搜索</button>
+        <nav className="help-nav" aria-label="顶部导航">
+          {topLinks.map((link, index) => (
+            <a key={link} href="#" className={index === 0 ? 'is-active' : ''}>
+              {link}
+            </a>
+          ))}
+        </nav>
       </div>
-
-      <nav className="top-nav" aria-label="头部导航">
-        <a href="#">首页</a>
-        <a href="#">限时秒杀</a>
-        <a href="#">百亿补贴</a>
-        <a href="#">我的订单</a>
-      </nav>
+      <div className="header-divider" />
     </header>
   )
 }

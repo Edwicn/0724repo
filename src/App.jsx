@@ -1,24 +1,20 @@
-import { useState } from 'react'
 import HeaderSearch from './components/HeaderSearch'
 import './App.css'
 
 function App() {
-  const [searchTerm, setSearchTerm] = useState('')
-
   return (
     <main className="app-shell">
-      <HeaderSearch
-        searchTerm={searchTerm}
-        onSearchChange={setSearchTerm}
-      />
+      <HeaderSearch />
 
-      <section className="page-content" aria-label="页面主体内容">
-        <h1>今日推荐</h1>
-        <p>
-          当前搜索词：
-          <strong>{searchTerm || '（暂无）'}</strong>
-        </p>
-        <p className="hint">基础版本中，搜索按钮仅用于展示，筛选会在输入时发生。</p>
+      <section className="home-hero" aria-label="并夕夕首页横幅">
+        <a href="#" className="hero-link" aria-label="首页横幅">
+          <div className="hero-copy">
+            <h1>并夕夕</h1>
+            <p>新电商开创者</p>
+            <strong>拼着买 才便宜</strong>
+            <span className="download-btn">立即下载</span>
+          </div>
+        </a>
       </section>
     </main>
   )
