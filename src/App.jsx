@@ -3,9 +3,16 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import ProductGrid from './components/ProductGrid'
+import products from './data/products'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [cartItems, setCartItems] = useState([])
+
+  function handleAddToCart(product) {
+    setCartItems((prev) => [...prev, product])
+  }
 
   return (
     <>
@@ -115,6 +122,9 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
+
+      {/* ── ProductGrid component (Member 4) ── */}
+      <ProductGrid products={products} onAddToCart={handleAddToCart} />
     </>
   )
 }
